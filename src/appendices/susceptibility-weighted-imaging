@@ -1,1 +1,29 @@
+# Susceptibility Weighted Imaging
 
+Susceptibility-weighted imaging (SWI) is a imaging technique that enhances image contrast
+arising from differences in magnetic susceptibility between tissues
+(for example, venous blood, iron deposits, or calcifications).
+Similar to conventional MR images (for example, `T1w` or `T2w`),
+intensity values of SWI images are represented in an arbitrary range.
+SWI images normaly combine the magnitude and phase
+of a gradient-echo acquisition,
+where a filtered phase image combined with the magnitude image
+to generate a new contrast.
+
+
+## SWI datasets in BIDS
+
+Equally to [quantitative MRI](../appendices/qmri.md#organization-of-qmri-data-in-bids), there are two main ways to obtain an SWI image:
+
+1.  Pre-generated SWI images: The SWI images reconstruction
+    of required input images and made available to the user at the scanner console.
+    The acquisition scenarios may include (a) vendor pipelines or (b) open-source pipelines deployed at the scanner site.
+
+1.  Post-generated SWI images: The SWI images are generated from a collection of input
+    data after they are exported from the scanner site.
+    The post-generated SWI images can be generated from the following example toolboxes: 
+[CLEARSWI.jl](https://github.com/korbinian90/CLEARSWI.jl),
+[MriResearchTools.jl](https://github.com/korbinian90/MRI.jl),
+[QSMxT](https://qsmxt.github.io/QSMxT/),
+and [SEPIA](https://github.com/kschan0214/sepia).
+or using an in-house implementation of the SWI method.
