@@ -11,7 +11,7 @@ where a filtered phase image combined with the magnitude image
 to generate a new contrast.
 
 
-## SWI datasets in BIDS
+## SWI Origin
 
 Equally to [quantitative MRI](../appendices/qmri.md#organization-of-qmri-data-in-bids), there are two main ways to obtain an SWI image:
 
@@ -27,3 +27,48 @@ Equally to [quantitative MRI](../appendices/qmri.md#organization-of-qmri-data-in
 [QSMxT](https://qsmxt.github.io/QSMxT/),
 and [SEPIA](https://github.com/kschan0214/sepia).
 or using an in-house implementation of the SWI method.
+
+## Magnitude and phase images
+
+This section covers how to name the magnitude and phase images, the gradient-echo scans used to generate the SWI images.
+Since the magnitude and phase images can be acquired with more than one protocol,
+the naming convention depends on the acquisition protocol, as described below.
+
+- For the magnitude and phase images, use the `part` entity, with the labels `part-mag` and `part-phase`, respectively.
+
+- If the SWI image was generated from a single-echo acquisition, use the original acquisition contrast to name the image suffix. Normally, the magnitude and phase images of single-echo acquisitions are T2\*-weighted images (`T2starw`). Example:
+
+<!-- This block generates a file tree.
+A guide for using macros can be found at
+ https://github.com/bids-standard/bids-specification/blob/master/macros_doc.md
+-->
+{{ MACROS___make_filetree_example(
+   {
+    "sub-01": {
+        "anat": {
+            "sub-01_part-mag_T2starw.nii.gz": "",
+            "sub-01_part-phase_T2starw.nii.gz": "",
+            "sub-01_T2starw.json": "",
+            },
+        },
+   }
+) }}
+
+- If the SWI image was generated from a multi-echo acquisition, use the multi-echo gradient recalled echo (`MEGRE`) suffix. For the echo numbers, use the `echo-<index>` entity. Example:
+
+<!-- This block generates a file tree.
+A guide for using macros can be found at
+ https://github.com/bids-standard/bids-specification/blob/master/macros_doc.md
+-->
+{{ MACROS___make_filetree_example(
+   {
+    "sub-01": {
+        "anat": {
+            "sub-01_echo-1_part-mag_MEGRE.nii.gz": "",
+            "sub-01_echo-1_part-phase_MEGRE.nii.gz": "",
+            "sub-01_echo-2_part-mag_MEGRE.nii.gz": "",
+            "sub-01_echo-2_part-phase_MEGRE.nii.gz": "",
+            },
+        },
+   }
+) }}
